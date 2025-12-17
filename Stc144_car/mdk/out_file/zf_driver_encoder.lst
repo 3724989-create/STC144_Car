@@ -1,0 +1,314 @@
+C251 COMPILER V5.60.0,  zf_driver_encoder                                                  17/12/25  19:41:42  PAGE 1   
+
+
+C251 COMPILER V5.60.0, COMPILATION OF MODULE zf_driver_encoder
+OBJECT MODULE PLACED IN .\out_file\zf_driver_encoder.obj
+COMPILER INVOKED BY: D:\MDK\C251\BIN\C251.EXE ..\..\libraries\zf_driver\zf_driver_encoder.c LARGE FLOAT64 WARNINGLEVEL(3
+                    -) OPTIMIZE(0,SIZE) BROWSE INCDIR(..\..\libraries\zf_common;..\..\libraries\zf_components;..\..\libraries\zf_device;..\..
+                    -\libraries\zf_driver;..\user;..\code;..\..\libraries\zf_components\stc32g_usb_lib;..\..\libraries\zf_components\seekfree
+                    -_assistant) DEBUG PRINT(.\out_file\zf_driver_encoder.lst) OBJECT(.\out_file\zf_driver_encoder.obj) 
+
+stmt  level    source
+
+    1          /********************************************************************************************************
+             -*************
+    2          * STC32G Opensourec Library ¼´£¨STC32G ¿ªÔ´¿â£©ÊÇÒ»¸ö»ùÓÚ¹Ù·½ SDK ½Ó¿ÚµÄµÚÈý·½¿ªÔ´¿â
+    3          * Copyright (c) 2025 SEEKFREE Öð·É¿Æ¼¼
+    4          *
+    5          * ±¾ÎÄ¼þÊÇSTC32G144K¿ªÔ´¿âµÄÒ»²¿·Ö
+    6          *
+    7          * STC32G ¿ªÔ´¿â ÊÇÃâ·ÑÈí¼þ
+    8          * Äú¿ÉÒÔ¸ù¾Ý×ÔÓÉÈí¼þ»ù½ð»á·¢²¼µÄ GPL£¨GNU General Public License£¬¼´ GNUÍ¨ÓÃ¹«¹²Ðí¿ÉÖ¤£©µÄÌõ¿î
+    9          * ¼´ GPL µÄµÚ3°æ£¨¼´ GPL3.0£©»ò£¨ÄúÑ¡ÔñµÄ£©ÈÎºÎºóÀ´µÄ°æ±¾£¬ÖØÐÂ·¢²¼ºÍ/»òÐÞ¸ÄËü
+   10          *
+   11          * ±¾¿ªÔ´¿âµÄ·¢²¼ÊÇÏ£ÍûËüÄÜ·¢»Ó×÷ÓÃ£¬µ«²¢Î´¶ÔÆä×÷ÈÎºÎµÄ±£Ö¤
+   12          * ÉõÖÁÃ»ÓÐÒþº¬µÄÊÊÏúÐÔ»òÊÊºÏÌØ¶¨ÓÃÍ¾µÄ±£Ö¤
+   13          * ¸ü¶àÏ¸½ÚÇë²Î¼û GPL
+   14          *
+   15          * ÄúÓ¦¸ÃÔÚÊÕµ½±¾¿ªÔ´¿âµÄÍ¬Ê±ÊÕµ½Ò»·Ý GPL µÄ¸±±¾
+   16          * Èç¹ûÃ»ÓÐ£¬Çë²ÎÔÄ<https://www.gnu.org/licenses/>
+   17          *
+   18          * ¶îÍâ×¢Ã÷£º
+   19          * ±¾¿ªÔ´¿âÊ¹ÓÃ GPL3.0 ¿ªÔ´Ðí¿ÉÖ¤Ð­Òé ÒÔÉÏÐí¿ÉÉêÃ÷ÎªÒëÎÄ°æ±¾
+   20          * Ðí¿ÉÉêÃ÷Ó¢ÎÄ°æÔÚ libraries/doc ÎÄ¼þ¼ÐÏÂµÄ GPL3_permission_statement.txt ÎÄ¼þÖÐ
+   21          * Ðí¿ÉÖ¤¸±±¾ÔÚ libraries ÎÄ¼þ¼ÐÏÂ ¼´¸ÃÎÄ¼þ¼ÐÏÂµÄ LICENSE ÎÄ¼þ
+   22          * »¶Ó­¸÷Î»Ê¹ÓÃ²¢´«²¥±¾³ÌÐò µ«ÐÞ¸ÄÄÚÈÝÊ±±ØÐë±£ÁôÖð·É¿Æ¼¼µÄ°æÈ¨ÉùÃ÷£¨¼´±¾ÉùÃ÷£©
+   23          *
+   24          * ÎÄ¼þÃû³Æ
+   25          * ¹«Ë¾Ãû³Æ          ³É¶¼Öð·É¿Æ¼¼ÓÐÏÞ¹«Ë¾
+   26          * °æ±¾ÐÅÏ¢          ²é¿´ libraries/doc ÎÄ¼þ¼ÐÄÚ version ÎÄ¼þ °æ±¾ËµÃ÷
+   27          * ¿ª·¢»·¾³          MDK FOR C251
+   28          * ÊÊÓÃÆ½Ì¨          STC32G144K
+   29          * µêÆÌÁ´½Ó          https://seekfree.taobao.com/
+   30          *
+   31          * ÐÞ¸Ä¼ÇÂ¼
+   32          * ÈÕÆÚ              ×÷Õß           ±¸×¢
+   33          * 2024-08-01        ´óW            first version
+   34          * 2025-07-16        ÓÅ»¯           ´úÂë¿É¶ÁÐÔ¡¢ÔËËãÐ§ÂÊ¼°½¡×³ÐÔÓÅ»¯
+   35          *********************************************************************************************************
+             -***********/
+   36          
+   37          #include "zf_common_clock.h"
+   38          #include "zf_common_debug.h"
+   39          
+   40          #include "zf_driver_encoder.h"
+   41          #include "zf_common_debug.h"
+   42          
+   43          static volatile uint8 encoder_dir_pin[14] = 
+   44          { 
+   45              0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 
+   46              0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 
+   47              0xFF, 0xFF, 0xFF, 0xFF, 
+   48          };
+   49          
+   50          //-------------------------------------------------------------------------------------------------------
+             -------------
+   51          // º¯Êý¼ò½é     ¶¨Ê±Æ÷±àÂëÆ÷½âÂëÈ¡Öµ
+   52          // ²ÎÊýËµÃ÷     timer_ch      ¶¨Ê±Æ÷Ã¶¾ÙÌå
+   53          // ·µ»Ø²ÎÊý     void
+C251 COMPILER V5.60.0,  zf_driver_encoder                                                  17/12/25  19:41:42  PAGE 2   
+
+   54          // ±¸×¢ÐÅÏ¢
+   55          // Ê¹ÓÃÊ¾Àý    encoder_get_count(TIM2_ENCODER)  // »ñÈ¡¶¨Ê±Æ÷2µÄ²É¼¯µ½µÄ±àÂëÆ÷Êý¾Ý
+   56          //-------------------------------------------------------------------------------------------------------
+             -------------
+   57          int16 encoder_get_count(encoder_index_enum encoder_n)
+   58          {
+   59   1          int16 ret = 0;
+   60   1          if(encoder_n >= TIM0_ENCODER)
+   61   1          {
+   62   2              switch(encoder_n)
+   63   2              {
+   64   3                  case TIM0_ENCODER: ret = (uint16)TH0 << 8; ret |= TL0; break;
+   65   3                  case TIM1_ENCODER: ret = (uint16)TH1 << 8; ret |= TL1; break;
+   66   3                  case TIM2_ENCODER: ret = (uint16)T2H << 8; ret |= T2L; break;
+   67   3                  case TIM3_ENCODER: ret = (uint16)T3H << 8; ret |= T3L; break;
+   68   3                  case TIM4_ENCODER: ret = (uint16)T4H << 8; ret |= T4L; break;
+   69   3                  case TIM5_ENCODER: ret = (uint16)T5H << 8; ret |= T5L; break;
+   70   3                  case TIM6_ENCODER: ret = (uint16)T6H << 8; ret |= T6L; break;
+   71   3                  case TIM7_ENCODER: ret = (uint16)T7H << 8; ret |= T7L; break;
+   72   3                  case TIM8_ENCODER: ret = (uint16)T8H << 8; ret |= T8L; break;
+   73   3                  case TIM9_ENCODER: ret = (uint16)T9H << 8; ret |= T9L; break;
+   74   3                  case TIM10_ENCODER: ret = (uint16)T10H << 8; ret |= T10L; break;
+   75   3                  case TIM11_ENCODER: ret = (uint16)T11H << 8; ret |= T11L; break;
+   76   3                  case TIM17_ENCODER: ret = (uint16)T17H << 8; ret |= T17L; break;
+   77   3                  case TIM18_ENCODER: ret = (uint16)T18H << 8; ret |= T18L; break;
+   78   3                  default: zf_assert(0); break;            
+   79   3              }
+   80   2              if(gpio_get_level(encoder_dir_pin[encoder_n & 0x0F]) == 0)
+   81   2              {
+   82   3                  ret = -ret;
+   83   3              }
+   84   2          }
+   85   1          else
+   86   1          {
+   87   2              ret = ((*(vuint8 far *)(PWMX_CNTR_ADDR[encoder_n])) << 8) | ((*(vuint8 far *)(PWMX_CNTR_ADDR[enco
+             -der_n] + 1)));
+   88   2          }
+   89   1      
+   90   1          return  ret;
+   91   1      }
+   92          
+   93          //-------------------------------------------------------------------------------------------------------
+             -------------
+   94          // º¯Êý¼ò½é     ¶¨Ê±Æ÷µÄ¼ÆÊýÆ÷Çå¿Õ
+   95          // ²ÎÊýËµÃ÷     timer_ch      ¶¨Ê±Æ÷Ã¶¾ÙÌå
+   96          // ·µ»Ø²ÎÊý     void
+   97          // ±¸×¢ÐÅÏ¢
+   98          // Ê¹ÓÃÊ¾Àý    encoder_clear_count(TIM1_ENCODER)  //Çå³ý¶¨Ê±Æ÷1²É¼¯µ½µÄ±àÂëÆ÷Êý¾Ý
+   99          //-------------------------------------------------------------------------------------------------------
+             -------------
+  100          void encoder_clear_count(encoder_index_enum encoder_n)
+  101          {
+  102   1          if(encoder_n >= TIM0_ENCODER)
+  103   1          {
+  104   2              switch(encoder_n)
+  105   2              {
+  106   3                  case TIM0_ENCODER:  TR0 = 0; TH0 = 0; TL0 = 0; TR0 = 1; break;
+  107   3                  case TIM1_ENCODER:  TR1 = 0; TH1 = 0; TL1 = 0; TR1 = 1; break;
+  108   3                  case TIM2_ENCODER:  AUXR    &= ~(1 << 4); T2H = 0;  T2L = 0;  AUXR    |= (1 << 4); break;
+  109   3                  case TIM3_ENCODER:  T4T3M   &= ~(1 << 3); T3H = 0;  T3L = 0;  T4T3M   |= (1 << 3); break;
+  110   3                  case TIM4_ENCODER:  T4T3M   &= ~(1 << 7); T4H = 0;  T4L = 0;  T4T3M   |= (1 << 7); break;
+  111   3                  case TIM5_ENCODER:  T6T5M   &= ~(1 << 3); T5H = 0;  T5L = 0;  T6T5M   |= (1 << 3); break;
+  112   3                  case TIM6_ENCODER:  T6T5M   &= ~(1 << 7); T6H = 0;  T6L = 0;  T6T5M   |= (1 << 3); break;
+  113   3                  case TIM7_ENCODER:  T8T7M   &= ~(1 << 3); T7H = 0;  T7L = 0;  T8T7M   |= (1 << 3); break;
+  114   3                  case TIM8_ENCODER:  T8T7M   &= ~(1 << 7); T8H = 0;  T8L = 0;  T8T7M   |= (1 << 3); break;
+  115   3                  case TIM9_ENCODER:  T10T9M  &= ~(1 << 3); T9H = 0;  T9L = 0;  T10T9M  |= (1 << 3); break;
+C251 COMPILER V5.60.0,  zf_driver_encoder                                                  17/12/25  19:41:42  PAGE 3   
+
+  116   3                  case TIM10_ENCODER: T10T9M  &= ~(1 << 7); T10H = 0; T10L = 0; T10T9M  |= (1 << 3); break;
+  117   3                  case TIM11_ENCODER: T11CR   &= ~(1 << 7); T11H = 0; T11L = 0; T11CR   |= (1 << 7); break;
+  118   3                  case TIM17_ENCODER: T18T17M &= ~(1 << 3); T17H = 0; T17L = 0; T18T17M |= (1 << 3); break;
+  119   3                  case TIM18_ENCODER: T18T17M &= ~(1 << 7); T18H = 0; T18L = 0; T18T17M |= (1 << 7); break;
+  120   3                  default: zf_assert(0); break;            
+  121   3              }                          
+  122   2          }
+  123   1          else
+  124   1          {
+  125   2              (*(vuint8 far *)(PWMX_CNTR_ADDR[encoder_n])) = 0;
+  126   2              (*(vuint8 far *)(PWMX_CNTR_ADDR[encoder_n] + 1)) = 0;
+  127   2          }
+  128   1      }
+  129          
+  130          //-------------------------------------------------------------------------------------------------------
+             -------------
+  131          // º¯Êý¼ò½é     ±àÂëÆ÷½âÂë³õÊ¼»¯
+  132          // ²ÎÊýËµÃ÷     timer_ch      ¶¨Ê±Æ÷Ã¶¾ÙÌå
+  133          // ²ÎÊýËµÃ÷     phaseA      Í¨µÀAÒÔ¼°Òý½Å
+  134          // ²ÎÊýËµÃ÷     phaseB      Í¨µÀBÒÔ¼°Òý½Å
+  135          // ·µ»Ø²ÎÊý     void
+  136          // ±¸×¢ÐÅÏ¢    ÍÆ¼öÊ¹ÓÃÕý½»½âÂë±àÂëÆ÷¡£
+  137          // Ê¹ÓÃÊ¾Àý    encoder_init_quad(TIM1_ENCODER, TIM1_CH1_ENCODER_E9, TIM1_CH2_ENCODER_E11)
+  138          //          // Ê¹ÓÃ¶¨Ê±Æ÷1 ×öÕý½»±àÂëÆ÷½âÂë£¬ Í¨µÀ1Òý½ÅºÅE9£¬Í¨µÀ2Òý½ÅºÅE11
+  139          //-------------------------------------------------------------------------------------------------------
+             -------------
+  140          void encoder_quad_init(encoder_index_enum encoder_n, encoder_channel_enum ch1_pin, encoder_channel_enum c
+             -h2_pin)
+  141          {
+  142   1          // Èç¹û³ÌÐòÔÚÊä³öÁË¶ÏÑÔÐÅÏ¢ ²¢ÇÒÌáÊ¾³ö´íÎ»ÖÃÔÚÕâÀï
+  143   1          // ¾ÍÈ¥²é¿´ÄãÔÚÊ²Ã´µØ·½µ÷ÓÃÕâ¸öº¯Êý ¼ì²éÄãµÄ´«Èë²ÎÊý
+  144   1          zf_assert(((uint16)ch1_pin >> 13) == ((uint8)encoder_n));              // ch1_pin Óë ch2_pin ±ØÐëÓë e
+             -ncoder_n Æ¥Åä
+  145   1          zf_assert(((uint16)ch2_pin >> 13) == ((uint8)encoder_n));              // ch1_pin Óë ch2_pin ±ØÐëÓë e
+             -ncoder_n Æ¥Åä
+  146   1      
+  147   1      
+  148   1          gpio_init(ch1_pin  & 0xFF, GPI, 1, GPI_IMPEDANCE);              // ³õÊ¼»¯Òý½Å
+  149   1          gpio_init(ch2_pin  & 0xFF, GPI, 1, GPI_IMPEDANCE);              // ³õÊ¼»¯Òý½Å
+  150   1      
+  151   1          PWMX_PS(ch1_pin)  |= ((ch1_pin >> 8) & 0x03) << (((ch1_pin >> 11) & 0x03) * 2);                             // Ñ¡ÔñÒý½Å
+  152   1          PWMX_PS(ch2_pin)  |= ((ch2_pin >> 8) & 0x03) << (((ch2_pin >> 11) & 0x03) * 2);                             // Ñ¡ÔñÒý½Å
+  153   1      
+  154   1          PWMX_ARRH(ch1_pin) = 0xFF;      // ÖÜÆÚ¼Ä´æÆ÷
+  155   1          PWMX_ARRL(ch1_pin) = 0xFF;      // ÖÜÆÚ¼Ä´æÆ÷
+  156   1      
+  157   1          PWMX_PSCRH(ch1_pin) = 0;        // ·ÖÆµ¼Ä´æÆ÷
+  158   1          PWMX_PSCRL(ch1_pin) = 1;        // ·ÖÆµ¼Ä´æÆ÷
+  159   1      
+  160   1          PWMX_SMCR(ch1_pin) = 0x02;          // 010:±àÂëÆ÷Ä£Ê½2-¸ù¾ÝTI2 µÄµçÆ½£¬¼ÆÊýÆ÷ÔÚTI1 µÄ±ßÑØÏòÉÏ/ÏòÏÂ¼ÆÊý
+  161   1      
+  162   1          PWMX_CCERX(ch1_pin) = 0x00;     // ¹Ø±ÕËùÓÐÊä³ö
+  163   1          PWMX_CCERX(ch2_pin) = 0x00;     // ¹Ø±ÕËùÓÐÊä³ö
+  164   1          PWMX_CCMRX(ch1_pin) |= 0x01;        // 01:CC2 Í¨µÀ±»ÅäÖÃÎªÊäÈë£¬IC2 Ó³ÉäÔÚTI2 ÉÏ
+  165   1          PWMX_CCMRX(ch2_pin) |= 0x01;    // 01:CC1 Í¨µÀ±»ÅäÖÃÎªÊäÈë£¬IC1 Ó³ÉäÔÚTI1 ÉÏ
+  166   1          PWMX_CR1(ch1_pin)   |= 0x01;        // ¿ªÆô¶¨Ê±Æ÷£¬ÏòÉÏ¼ÆÊý
+  167   1      
+  168   1      
+  169   1      
+  170   1          // PWMA_PS |= 0x02;         // Ñ¡ÔñÒý½Å
+  171   1          // PWMA_PS |= 0x02 << 2;    // Ñ¡ÔñÒý½Å
+  172   1          // PWMA_PSCRH = 0;         // ·ÖÆµ¼Ä´æÆ÷
+  173   1          // PWMA_PSCRL = 1;         // ·ÖÆµ¼Ä´æÆ÷
+  174   1          // PWMA_CR1 = 0;           // ¿ØÖÆ¼Ä´æÆ÷
+  175   1          // PWMA_CR2 = 0;            // ¿ØÖÆ¼Ä´æÆ÷
+  176   1          // PWMA_SR1 = 0;           // ×´Ì¬¼Ä´æÆ÷
+C251 COMPILER V5.60.0,  zf_driver_encoder                                                  17/12/25  19:41:42  PAGE 4   
+
+  177   1          // PWMA_SR2 = 0;            // ×´Ì¬¼Ä´æÆ÷
+  178   1          // PWMA_ARRH = 0xFF;            // ÉèÖÃ×Ô¶¯ÖØ×°ÔØÖµ
+  179   1          // PWMA_ARRL = 0xFF;            // ÉèÖÃ×Ô¶¯ÖØ×°ÔØÖµ
+  180   1          // PWMA_SMCR = 0x02;                // 010:±àÂëÆ÷Ä£Ê½2-¸ù¾ÝTI2 µÄµçÆ½£¬¼ÆÊýÆ÷ÔÚTI1 µÄ±ßÑØÏòÉÏ/ÏòÏÂ¼ÆÊý
+  181   1          // PWMA_CCER1 = 0x00;      // ¹Ø±ÕËùÓÐÊä³ö
+  182   1          // PWMA_CCER2 = 0x00;      // ¹Ø±ÕËùÓÐÊä³ö
+  183   1          // PWMA_CCMR1 = 0x01;           // 01:CC2 Í¨µÀ±»ÅäÖÃÎªÊäÈë£¬IC2 Ó³ÉäÔÚTI2 ÉÏ
+  184   1          // PWMA_CCMR2 = 0x01;      // 01:CC1 Í¨µÀ±»ÅäÖÃÎªÊäÈë£¬IC1 Ó³ÉäÔÚTI1 ÉÏ
+  185   1          // PWMA_CR1 |= 0x01;                // ¿ªÆô¶¨Ê±Æ÷£¬ÏòÉÏ¼ÆÊý
+  186   1            
+  187   1      }
+  188          
+  189          static void tim_encoder_dir_init(encoder_index_enum encoder_n, gpio_pin_enum dir_pin, encoder_channel_enu
+             -m lsb_pin)
+  190          {
+  191   1          // Èç¹û³ÌÐòÔÚÊä³öÁË¶ÏÑÔÐÅÏ¢ ²¢ÇÒÌáÊ¾³ö´íÎ»ÖÃÔÚÕâÀï
+  192   1          // ¾ÍÈ¥²é¿´ÄãÔÚÊ²Ã´µØ·½µ÷ÓÃÕâ¸öº¯Êý ¼ì²éÄãµÄ´«Èë²ÎÊý
+  193   1          // ÕâÀïÊÇ¼ì²éÊÇ·ñÓÐÖØ¸´Ê¹ÓÃ¶¨Ê±Æ÷
+  194   1              // TIM2ÒÑ¾­¸ø´®¿ÚÓÃ×÷²¨ÌØÂÊ·¢ÉúÆ÷ÁË¡£²»ÄÜÔÙ³õÊ¼»¯ÎªÆäËûµÄ¡£
+  195   1              zf_assert(timer_funciton_check(encoder_n & 0xFF, TIMER_FUNCTION_ENCODER));
+  196   1      
+  197   1          // ´«ÈëµÄÒý½Å´íÎó
+  198   1          zf_assert(((uint16)lsb_pin >> 13) == 6);
+  199   1          gpio_init(dir_pin & 0xFF, GPI, 0, GPI_PULL_UP);
+  200   1          gpio_init(lsb_pin & 0xFF, GPI, 0, GPI_PULL_UP);
+  201   1          encoder_dir_pin[encoder_n & 0x0F] = (uint8)dir_pin;
+  202   1          switch(encoder_n)
+  203   1          {
+  204   2              case TIM0_ENCODER:  TL0=0;  TH0=0;  TMOD|=0x04; TR0=1; break;
+  205   2              case TIM1_ENCODER:  TL1=0;  TH1=0;  TMOD|=0x40; TR1=1; break;
+  206   2              case TIM2_ENCODER:  T2L=0;  T2H=0;  AUXR|=0x18; break;
+  207   2              case TIM3_ENCODER:  T3L=0;  T3H=0;  T4T3M|=0x0c; break;
+  208   2              case TIM4_ENCODER:  T4L=0;  T4H=0;  T4T3M|=0xc0; break;
+  209   2              case TIM5_ENCODER:  T5L=0;  T5H=0;  T6T5M|=0x0c; break;
+  210   2              case TIM6_ENCODER:  T6L=0;  T6H=0;  T6T5M|=0xc0; break;
+  211   2              case TIM7_ENCODER:  T7L=0;  T7H=0;  T8T7M|=0x0c; break;
+  212   2              case TIM8_ENCODER:  T8L=0;  T8H=0;  T8T7M|=0xc0; break;
+  213   2              case TIM9_ENCODER:  T9L=0;  T9H=0;  T10T9M|=0x0c; break;
+  214   2              case TIM10_ENCODER: T10L=0; T10H=0; T10T9M|=0xc0; break;
+  215   2              case TIM11_ENCODER: T11L=0; T11H=0; T11CR|=0xc0; break;
+  216   2              case TIM17_ENCODER: T17L=0; T17H=0; T18T17M|=0x0c; break;
+  217   2              case TIM18_ENCODER: T18L=0; T18H=0; T18T17M|=0xc0; break;
+  218   2              default: zf_assert(0); break;            
+  219   2          
+  220   2          }
+  221   1      }
+  222          
+  223          static void pwm_encoder_dir_init(encoder_index_enum encoder_n, encoder_channel_enum ch1_pin, encoder_chan
+             -nel_enum ch2_pin)
+  224          {
+  225   1          encoder_quad_init(encoder_n, ch1_pin, ch2_pin);
+  226   1      }
+  227          
+  228          
+  229          //-------------------------------------------------------------------------------------------------------
+             -------------
+  230          // º¯Êý¼ò½é     ±àÂëÆ÷½âÂë³õÊ¼»¯
+  231          // ²ÎÊýËµÃ÷     timer_ch        ¶¨Ê±Æ÷Ã¶¾ÙÌå
+  232          // ²ÎÊýËµÃ÷     phaseA          Í¨µÀAÒÔ¼°Òý½Å
+  233          // ²ÎÊýËµÃ÷     phaseB          Í¨µÀBÒÔ¼°Òý½Å
+  234          // ·µ»Ø²ÎÊý     void
+  235          //          ÍÆ¼öÊ¹ÓÃÕý½»½âÂë±àÂëÆ÷¡£
+  236          // Ê¹ÓÃÊ¾Àý      encoder_init_dir(TIM1_ENCODER, TIM1_CH1_ENCODER_E9, TIM1_CH2_ENCODER_E11)
+  237          //                              // Ê¹ÓÃ¶¨Ê±Æ÷1 ×ö´ø·½ÏòµÄ±àÂëÆ÷½âÂë£¬ Í¨µÀ1·½ÏòÐÅºÅÒý½ÅE9£¬Í¨µÀ2Âö³åÐÅºÅÒ
+             -ý½ÅE11
+  238          //-------------------------------------------------------------------------------------------------------
+C251 COMPILER V5.60.0,  zf_driver_encoder                                                  17/12/25  19:41:42  PAGE 5   
+
+             -------------
+  239          void encoder_dir_init(uint16 encoder_n, uint16 dir_pin, uint16 lsb_pin)
+  240          {
+  241   1          if(encoder_n >= TIM0_ENCODER)
+  242   1          {
+  243   2              // ´«ÈëµÄÒý½Å´íÎó
+  244   2              zf_assert(!((uint16)dir_pin & 0xFF00));
+  245   2              tim_encoder_dir_init((encoder_index_enum)encoder_n, (gpio_pin_enum)dir_pin, (encoder_channel_enum
+             -)lsb_pin);
+  246   2          }
+  247   1          else
+  248   1          {
+  249   2              pwm_encoder_dir_init((encoder_index_enum)encoder_n, (encoder_channel_enum)dir_pin, (encoder_chann
+             -el_enum)lsb_pin);
+  250   2          }
+  251   1      }
+
+
+Module Information          Static   Overlayable
+------------------------------------------------
+  code size            =      3598     ------
+  ecode size           =    ------     ------
+  data size            =    ------     ------
+  idata size           =    ------     ------
+  pdata size           =    ------     ------
+  xdata size           =        44     ------
+  xdata-const size     =    ------     ------
+  edata size           =    ------     ------
+  bit size             =    ------     ------
+  ebit size            =    ------     ------
+  bitaddressable size  =    ------     ------
+  ebitaddressable size =    ------     ------
+  far data size        =    ------     ------
+  huge data size       =    ------     ------
+  const size           =    ------     ------
+  hconst size          =        65     ------
+End of Module Information.
+
+
+C251 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

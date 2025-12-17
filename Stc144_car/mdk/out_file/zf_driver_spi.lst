@@ -1,0 +1,815 @@
+C251 COMPILER V5.60.0,  zf_driver_spi                                                      17/12/25  19:41:41  PAGE 1   
+
+
+C251 COMPILER V5.60.0, COMPILATION OF MODULE zf_driver_spi
+OBJECT MODULE PLACED IN .\out_file\zf_driver_spi.obj
+COMPILER INVOKED BY: D:\MDK\C251\BIN\C251.EXE ..\..\libraries\zf_driver\zf_driver_spi.c LARGE FLOAT64 WARNINGLEVEL(3) OP
+                    -TIMIZE(0,SIZE) BROWSE INCDIR(..\..\libraries\zf_common;..\..\libraries\zf_components;..\..\libraries\zf_device;..\..\lib
+                    -raries\zf_driver;..\user;..\code;..\..\libraries\zf_components\stc32g_usb_lib;..\..\libraries\zf_components\seekfree_ass
+                    -istant) DEBUG PRINT(.\out_file\zf_driver_spi.lst) OBJECT(.\out_file\zf_driver_spi.obj) 
+
+stmt  level    source
+
+    1          /********************************************************************************************************
+             -*************
+    2          * STC32G144K Opensourec Library ¼´£¨STC32G144K ¿ªÔ´¿â£©ÊÇÒ»¸ö»ùÓÚ¹Ù·½ SDK ½Ó¿ÚµÄµÚÈý·½¿ªÔ´¿â
+    3          * Copyright (c) 2025 SEEKFREE Öð·É¿Æ¼¼
+    4          *
+    5          * ±¾ÎÄ¼þÊÇSTC32G144K¿ªÔ´¿âµÄÒ»²¿·Ö
+    6          *
+    7          * STC32G144K ¿ªÔ´¿â ÊÇÃâ·ÑÈí¼þ
+    8          * Äú¿ÉÒÔ¸ù¾Ý×ÔÓÉÈí¼þ»ù½ð»á·¢²¼µÄ GPL£¨GNU General Public License£¬¼´ GNUÍ¨ÓÃ¹«¹²Ðí¿ÉÖ¤£©µÄÌõ¿î
+    9          * ¼´ GPL µÄµÚ3°æ£¨¼´ GPL3.0£©»ò£¨ÄúÑ¡ÔñµÄ£©ÈÎºÎºóÀ´µÄ°æ±¾£¬ÖØÐÂ·¢²¼ºÍ/»òÐÞ¸ÄËü
+   10          *
+   11          * ±¾¿ªÔ´¿âµÄ·¢²¼ÊÇÏ£ÍûËüÄÜ·¢»Ó×÷ÓÃ£¬µ«²¢Î´¶ÔÆä×÷ÈÎºÎµÄ±£Ö¤
+   12          * ÉõÖÁÃ»ÓÐÒþº¬µÄÊÊÏúÐÔ»òÊÊºÏÌØ¶¨ÓÃÍ¾µÄ±£Ö¤
+   13          * ¸ü¶àÏ¸½ÚÇë²Î¼û GPL
+   14          *
+   15          * ÄúÓ¦¸ÃÔÚÊÕµ½±¾¿ªÔ´¿âµÄÍ¬Ê±ÊÕµ½Ò»·Ý GPL µÄ¸±±¾
+   16          * Èç¹ûÃ»ÓÐ£¬Çë²ÎÔÄ<https://www.gnu.org/licenses/>
+   17          *
+   18          * ¶îÍâ×¢Ã÷£º
+   19          * ±¾¿ªÔ´¿âÊ¹ÓÃ GPL3.0 ¿ªÔ´Ðí¿ÉÖ¤Ð­Òé ÒÔÉÏÐí¿ÉÉêÃ÷ÎªÒëÎÄ°æ±¾
+   20          * Ðí¿ÉÉêÃ÷Ó¢ÎÄ°æÔÚ libraries/doc ÎÄ¼þ¼ÐÏÂµÄ GPL3_permission_statement.txt ÎÄ¼þÖÐ
+   21          * Ðí¿ÉÖ¤¸±±¾ÔÚ libraries ÎÄ¼þ¼ÐÏÂ ¼´¸ÃÎÄ¼þ¼ÐÏÂµÄ LICENSE ÎÄ¼þ
+   22          * »¶Ó­¸÷Î»Ê¹ÓÃ²¢´«²¥±¾³ÌÐò µ«ÐÞ¸ÄÄÚÈÝÊ±±ØÐë±£ÁôÖð·É¿Æ¼¼µÄ°æÈ¨ÉùÃ÷£¨¼´±¾ÉùÃ÷£©
+   23          *
+   24          * ÎÄ¼þÃû³Æ          
+   25          * ¹«Ë¾Ãû³Æ          ³É¶¼Öð·É¿Æ¼¼ÓÐÏÞ¹«Ë¾
+   26          * °æ±¾ÐÅÏ¢          ²é¿´ libraries/doc ÎÄ¼þ¼ÐÄÚ version ÎÄ¼þ °æ±¾ËµÃ÷
+   27          * ¿ª·¢»·¾³          MDK FOR C251
+   28          * ÊÊÓÃÆ½Ì¨          STC32G144K
+   29          * µêÆÌÁ´½Ó          https://seekfree.taobao.com/
+   30          *
+   31          * ÐÞ¸Ä¼ÇÂ¼
+   32          * ÈÕÆÚ              ×÷Õß           ±¸×¢
+   33          * 2025-11-20        ´óW            first version
+   34          *********************************************************************************************************
+             -***********/
+   35          #pragma warning disable = 47
+   36          
+   37          #include "zf_common_debug.h"
+   38          #include "zf_common_clock.h"
+   39          #include "zf_driver_gpio.h"
+   40          #include "zf_driver_spi.h"
+   41          
+   42          #pragma warning disable = 183
+   43          #pragma warning disable = 177
+   44          
+   45          const vuint32 DMA_SPIx_STA_ADDR[] = 
+   46          {
+   47              0x7efa22,
+   48              0x7ef812,
+   49              0x7ef832,
+   50          };
+   51          
+   52          
+   53          const vuint32 DMA_SPIx_CFG_ADDR[] = 
+   54          {
+C251 COMPILER V5.60.0,  zf_driver_spi                                                      17/12/25  19:41:41  PAGE 2   
+
+   55              0x7efa20,
+   56              0x7ef810,
+   57              0x7ef830,
+   58          };
+   59          
+   60          const vuint32 DMA_SPIx_AMT_ADDR[] = 
+   61          {
+   62              0x7efa23,
+   63              0x7ef815,
+   64              0x7ef835,
+   65          };
+   66          
+   67          const vuint32 DMA_SPIx_AMTH_ADDR[] = 
+   68          {
+   69              0x7efa84,
+   70              0x7ef814,
+   71              0x7ef834,
+   72          };
+   73          
+   74          const vuint32 DMA_SPIx_TXAH_ADDR[] = 
+   75          {
+   76              0x7efa25,
+   77              0x7ef818,
+   78              0x7ef838,
+   79          };
+   80          
+   81          const vuint32 DMA_SPIx_TXAL_ADDR[] = 
+   82          {
+   83              0x7efa26,
+   84              0x7ef819,
+   85              0x7ef839,
+   86          };
+   87          
+   88          const vuint32 DMA_SPIx_RXAH_ADDR[] = 
+   89          {
+   90              0x7efa27,
+   91              0x7ef81a,
+   92              0x7ef83a,
+   93          };
+   94          
+   95          const vuint32 DMA_SPIx_RXAL_ADDR[] = 
+   96          {
+   97              0x7efa28,
+   98              0x7ef81b,
+   99              0x7ef83b,
+  100          };
+  101          
+  102          const vuint32 DMA_SPIx_ITVH_ADDR[] = 
+  103          {
+  104              0x7efa2e,
+  105              0x7ef81e,
+  106              0x7ef83e,
+  107          };
+  108          
+  109          const vuint32 DMA_SPIx_ITVL_ADDR[] = 
+  110          {
+  111              0x7efa2f,
+  112              0x7ef81f,
+  113              0x7ef83f,
+  114          };
+  115          
+  116          const vuint32 DMA_SPIx_CR_ADDR[] = 
+  117          {
+  118              0x7efa21,
+  119              0x7ef811,
+  120              0x7ef831,
+C251 COMPILER V5.60.0,  zf_driver_spi                                                      17/12/25  19:41:41  PAGE 3   
+
+  121          };
+  122          
+  123          const vuint32 HSSPIX_CFG_ADDR[] = 
+  124          {
+  125              0x7efbf8,
+  126              0x7ef809,
+  127              0x7ef829,
+  128          };
+  129          
+  130          const vuint32 HSSPIX_CFG2_ADDR[] = 
+  131          {
+  132              0x7efbf9,
+  133              0x7ef80a,
+  134              0x7ef82a,
+  135          };
+  136          
+  137          
+  138          const vuint32 SPIX_CLKDIV_ADDR[] = 
+  139          {
+  140              0x7efe90,
+  141              0x7ef808,
+  142              0x7ef828,
+  143          };
+  144          
+  145          #define DMA_SPIX_STA(pin)       (*(vuint8 far *)(DMA_SPIx_STA_ADDR[pin]))
+  146          #define DMA_SPIX_CFG(pin)       (*(vuint8 far *)(DMA_SPIx_CFG_ADDR[pin]))
+  147          #define DMA_SPIX_AMT(pin)       (*(vuint8 far *)(DMA_SPIx_AMT_ADDR[pin]))
+  148          #define DMA_SPIX_AMTH(pin)      (*(vuint8 far *)(DMA_SPIx_AMTH_ADDR[pin]))    
+  149          #define DMA_SPIX_TXAH(pin)      (*(vuint8 far *)(DMA_SPIx_TXAH_ADDR[pin]))
+  150          #define DMA_SPIX_TXAL(pin)      (*(vuint8 far *)(DMA_SPIx_TXAL_ADDR[pin]))
+  151          #define DMA_SPIX_RXAH(pin)      (*(vuint8 far *)(DMA_SPIx_RXAH_ADDR[pin]))
+  152          #define DMA_SPIX_RXAL(pin)      (*(vuint8 far *)(DMA_SPIx_RXAL_ADDR[pin]))
+  153          #define DMA_SPIX_ITVH(pin)      (*(vuint8 far *)(DMA_SPIx_ITVH_ADDR[pin]))
+  154          #define DMA_SPIX_ITVL(pin)      (*(vuint8 far *)(DMA_SPIx_ITVL_ADDR[pin]))
+  155          #define DMA_SPIX_CR(pin)        (*(vuint8 far *)(DMA_SPIx_CR_ADDR[pin]))
+  156          
+  157          #define HSSPIX_CFG(pin)         (*(vuint8 far *)(HSSPIX_CFG_ADDR[pin]))
+  158          #define HSSPIX_CFG2(pin)        (*(vuint8 far *)(HSSPIX_CFG2_ADDR[pin]))
+  159          #define SPIX_CLKDIV(pin)        (*(vuint8 far *)(SPIX_CLKDIV_ADDR[pin]))
+  160          
+  161          //-------------------------------------------------------------------------------------------------------
+             -------------
+  162          // º¯Êý¼ò½é     SPI´«Êä½Ó¿Ú
+  163          // ·µ»Ø²ÎÊý     void
+  164          // Ê¹ÓÃÊ¾Àý     ÄÚ²¿Ê¹ÓÃ£¬ÓÃ»§ÎÞÐè¹ØÐÄ
+  165          //-------------------------------------------------------------------------------------------------------
+             -------------
+  166          void spi_dma_transfer(spi_index_enum spi_n, uint8 *write_buffer, uint8 *read_buffer, uint32 len)
+  167          {
+  168   1              #define BUFF_LEN 64
+  169   1              
+  170   1              // ÒòDMAÖ»ÄÜ²Ù×÷xdataÇøÓòµÄÊý¾Ý£¬ËùÒÔ£¬ÕâÀïÐÂ½¨Ò»¸öÊý×é£¬°áÒÆ¡£
+  171   1              uint8 xdata tmp_buff[BUFF_LEN] = {0};
+  172   1          uint16 tmp_len = 0;
+  173   1          uint16 read_idx = 0;
+  174   1          // Ö¸ÕëµØÖ·´óÓÚ0x800000µÄÊ±ºò£¬ÎªFLASHµØÖ·
+  175   1          // FLASHµØÖ·£¬²»Ö§³ÖDMA°áÒÆ¡£
+  176   1              if((uint32)write_buffer >= 0x800000)
+  177   1          {
+  178   2              while(len)
+  179   2              {
+  180   3                  tmp_len = (len > BUFF_LEN) ? BUFF_LEN : len;                                // ¼ÆËã³¤¶È
+  181   3                  memcpy(tmp_buff, write_buffer, tmp_len);                                    // ¿½±´
+  182   3                  len -= tmp_len;                                                             // È¥µôÒÑ¾­·¢ËÍµÄ³¤¶È
+  183   3                  write_buffer += tmp_len;                                                    // Ö¸ÕëÖ¸ÏòºóÃæ
+  184   3                                              
+C251 COMPILER V5.60.0,  zf_driver_spi                                                      17/12/25  19:41:41  PAGE 4   
+
+  185   3                  DMA_SPIX_AMT(spi_n)  = (uint8)((tmp_len - 1) & 0xFF);                               // ÉèÖÃ´«Êä×Ü×Ö½ÚÊý(µÍ8Î»)£ºn
+             -+1
+  186   3                  DMA_SPIX_AMTH(spi_n) = (uint8)(((tmp_len - 1) & 0xFF00) >> 8);                      // ÉèÖÃ´«Êä×Ü×Ö½ÚÊý(¸ß8Î»)£º
+             -n+1
+  187   3                      
+  188   3                  DMA_SPIX_TXAH(spi_n) = (uint8)((uint16)&tmp_buff[0] >> 8);                  // SPI·¢ËÍÊý¾Ý´æ´¢µØÖ·
+  189   3                  DMA_SPIX_TXAL(spi_n) = (uint8)((uint16)&tmp_buff[0]);
+  190   3                              
+  191   3                              DMA_SPIX_TXAH(spi_n) = (uint8)((uint16)&read_buffer[read_idx] >> 8);    // SPI½ÓÊÕÊý¾Ý´æ´¢µØÖ·
+  192   3                  DMA_SPIX_TXAL(spi_n) = (uint8)((uint16)&read_buffer[read_idx]);
+  193   3                              
+  194   3                  DMA_SPIX_CFG(spi_n)  = 1 << 6;                                              // ·¢ËÍÊý¾Ý
+  195   3                  DMA_SPIX_CR(spi_n)   = 0xC1;                                                // Ê¹ÄÜSPI_DMA ÉèÖÃÎªÖ÷»úÄ£
+             -Ê½ Çå¿ÕFIFO
+  196   3                  while(!(DMA_SPIX_STA(spi_n) & 0x01));               
+  197   3                  DMA_SPIX_STA(spi_n)  = 0;                                                   // Çå¿Õ±êÖ¾Î»
+  198   3                                              
+  199   3                              read_idx += tmp_len;
+  200   3              }
+  201   2          }
+  202   1              else
+  203   1              {
+  204   2                      DMA_SPIX_AMT(spi_n)  = (uint8)((len - 1) & 0xFF);                   // ÉèÖÃ´«Êä×Ü×Ö½ÚÊý(µÍ8Î»)£ºn+1
+  205   2                      DMA_SPIX_AMTH(spi_n) = (uint8)(((len - 1) & 0xFF00) >> 8);              // ÉèÖÃ´«Êä×Ü×Ö½ÚÊý(¸ß8Î»)£ºn+1
+  206   2                      DMA_SPIX_TXAH(spi_n) = (uint8)((uint16)&write_buffer[0] >> 8);  // SPI·¢ËÍÊý¾Ý´æ´¢µØÖ·
+  207   2                      DMA_SPIX_TXAL(spi_n) = (uint8)((uint16)&write_buffer[0]);
+  208   2                      DMA_SPIX_RXAH(spi_n) = (uint8)((uint16)&read_buffer[0] >> 8);   // SPI½ÓÊÕÊý¾Ý´æ´¢µØÖ·
+  209   2                      DMA_SPIX_RXAL(spi_n) = (uint8)((uint16)&read_buffer[0]);
+  210   2                      
+  211   2                      DMA_SPIX_CFG(spi_n)  = 1 << 6 | 1 <<5;                          // ·¢ËÍÊý¾Ý£¬¶ÁÈ¡Êý¾Ý
+  212   2                      DMA_SPIX_CR(spi_n)   = 0xC1;                                    // Ê¹ÄÜSPI_DMA ÉèÖÃÎªÖ÷»úÄ£Ê½ Çå¿ÕFIFO
+  213   2                      while(!(DMA_SPIX_STA(spi_n) & 0x01));
+  214   2                      DMA_SPIX_STA(spi_n)  = 0;                                       // Çå¿Õ±êÖ¾Î»
+  215   2              }
+  216   1      }
+  217          
+  218          //-------------------------------------------------------------------------------------------------------
+             -------------
+  219          // º¯Êý¼ò½é     SPIÐ´½Ó¿Ú
+  220          // ·µ»Ø²ÎÊý     void
+  221          // Ê¹ÓÃÊ¾Àý     ÄÚ²¿Ê¹ÓÃ£¬ÓÃ»§ÎÞÐè¹ØÐÄ
+  222          //-------------------------------------------------------------------------------------------------------
+             -------------
+  223          void spi_dma_write(spi_index_enum spi_n, const uint8 *write_buffer, uint32 len)
+  224          {
+  225   1          #define BUFF_LEN 64
+  226   1              
+  227   1              // ÒòDMAÖ»ÄÜ²Ù×÷xdataÇøÓòµÄÊý¾Ý£¬ËùÒÔ£¬ÕâÀïÐÂ½¨Ò»¸öÊý×é£¬°áÒÆ¡£
+  228   1              uint8 xdata tmp_buff[BUFF_LEN] = {0};
+  229   1          uint16 tmp_len = 0;
+  230   1      
+  231   1          // Ö¸ÕëµØÖ·´óÓÚ0x800000µÄÊ±ºò£¬ÎªFLASHµØÖ·
+  232   1          // FLASHµØÖ·£¬²»Ö§³ÖDMA°áÒÆ¡£
+  233   1          if((uint32)write_buffer >= 0x800000)
+  234   1          {
+  235   2              while(len)
+  236   2              {
+  237   3                  tmp_len = (len > BUFF_LEN) ? BUFF_LEN : len;                    // ¼ÆËã³¤¶È
+  238   3                  memcpy(tmp_buff, write_buffer, tmp_len);                               // ¿½±´
+  239   3                  len -= tmp_len;                                                 // È¥µôÒÑ¾­·¢ËÍµÄ³¤¶È
+  240   3                  write_buffer += tmp_len;                                               // Ö¸ÕëÖ¸ÏòºóÃæ
+  241   3                  
+  242   3                  DMA_SPIX_AMT(spi_n)  = (uint8)((tmp_len - 1) & 0xFF);               //ÉèÖÃ´«Êä×Ü×Ö½ÚÊý(µÍ8Î»)£ºn+1
+  243   3                  DMA_SPIX_AMTH(spi_n) = (uint8)(((tmp_len - 1) & 0xFF00) >> 8);      //ÉèÖÃ´«Êä×Ü×Ö½ÚÊý(¸ß8Î»)£ºn+1
+  244   3      
+  245   3                  DMA_SPIX_TXAH(spi_n) = (uint8)((uint16)&tmp_buff[0] >> 8);      // SPI·¢ËÍÊý¾Ý´æ´¢µØÖ·
+C251 COMPILER V5.60.0,  zf_driver_spi                                                      17/12/25  19:41:41  PAGE 5   
+
+  246   3                  DMA_SPIX_TXAL(spi_n) = (uint8)((uint16)&tmp_buff[0]);
+  247   3      
+  248   3                  DMA_SPIX_CFG(spi_n)  = 1 << 6;                                  // ·¢ËÍÊý¾Ý
+  249   3                  DMA_SPIX_CR(spi_n)   = 0xC1;                                    // Ê¹ÄÜSPI_DMA ÉèÖÃÎªÖ÷»úÄ£Ê½
+             - Çå¿ÕFIFO
+  250   3                  while(!(DMA_SPIX_STA(spi_n) & 0x01));
+  251   3                  DMA_SPIX_STA(spi_n)  = 0;                                       // Çå¿Õ±êÖ¾Î»
+  252   3              }
+  253   2          }
+  254   1          else
+  255   1          {
+  256   2              DMA_SPIX_AMT(spi_n)  = (uint8)((len - 1) & 0xFF);                       //ÉèÖÃ´«Êä×Ü×Ö½ÚÊý(µÍ8Î»)£ºn+1
+  257   2              DMA_SPIX_AMTH(spi_n) = (uint8)(((len - 1) & 0xFF00) >> 8);              //ÉèÖÃ´«Êä×Ü×Ö½ÚÊý(¸ß8Î»)£ºn+1
+  258   2              
+  259   2              DMA_SPIX_TXAH(spi_n) = (uint8)((uint16)&write_buffer[0] >> 8);          // SPI·¢ËÍÊý¾Ý´æ´¢µØÖ·
+  260   2              DMA_SPIX_TXAL(spi_n) = (uint8)((uint16)&write_buffer[0]);
+  261   2      
+  262   2              DMA_SPIX_CFG(spi_n)  = 1 << 6;                                  // ·¢ËÍÊý¾Ý
+  263   2              DMA_SPIX_CR(spi_n)   = 0xC1;                                    // Ê¹ÄÜSPI_DMA ÉèÖÃÎªÖ÷»úÄ£Ê½ Çå¿
+             -ÕFIFO
+  264   2              while(!(DMA_SPIX_STA(spi_n) & 0x01));
+  265   2              DMA_SPIX_STA(spi_n)  = 0;                                       // Çå¿Õ±êÖ¾Î»
+  266   2          }
+  267   1      }
+  268          
+  269          //-------------------------------------------------------------------------------------------------------
+             -------------
+  270          // º¯Êý¼ò½é     SPI¶Á½Ó¿Ú
+  271          // ·µ»Ø²ÎÊý     void
+  272          // Ê¹ÓÃÊ¾Àý     ÄÚ²¿Ê¹ÓÃ£¬ÓÃ»§ÎÞÐè¹ØÐÄ
+  273          //-------------------------------------------------------------------------------------------------------
+             -------------
+  274          void spi_dma_read(spi_index_enum spi_n, const uint8 *read_buffer, uint32 len)
+  275          {
+  276   1          DMA_SPIX_AMT(spi_n)  = (uint8)((len - 1) & 0xFF);               //ÉèÖÃ´«Êä×Ü×Ö½ÚÊý(µÍ8Î»)£ºn+1
+  277   1          DMA_SPIX_AMTH(spi_n) = (uint8)(((len - 1) & 0xFF00) >> 8);          //ÉèÖÃ´«Êä×Ü×Ö½ÚÊý(¸ß8Î»)£ºn+1
+  278   1          DMA_SPIX_RXAH(spi_n) = (uint8)((uint16)&read_buffer[0] >> 8);               // SPI½ÓÊÕÊý¾Ý´æ´¢µØÖ·
+  279   1          DMA_SPIX_RXAL(spi_n) = (uint8)((uint16)&read_buffer[0]);
+  280   1      
+  281   1          DMA_SPIX_CFG(spi_n)  = 1 << 5;                                  // ¶ÁÈ¡Êý¾Ý
+  282   1          DMA_SPIX_CR(spi_n)   = 0xC1;                                    // Ê¹ÄÜSPI_DMA ÉèÖÃÎªÖ÷»úÄ£Ê½ Çå¿ÕFIF
+             -O
+  283   1          while(!(DMA_SPIX_STA(spi_n) & 0x01));
+  284   1          DMA_SPIX_STA(spi_n)  = 0;                                       // Çå¿Õ±êÖ¾Î»
+  285   1      }
+  286          
+  287          //-------------------------------------------------------------------------------------------------------
+             -------------
+  288          // º¯Êý¼ò½é     SPI ½Ó¿ÚÐ´ 8bit Êý¾Ý
+  289          // ²ÎÊýËµÃ÷     spi_n           SPI Ä£¿éºÅ ²ÎÕÕ zf_driver_spi.h ÄÚ spi_index_enum Ã¶¾ÙÌå¶¨Òå
+  290          // ²ÎÊýËµÃ÷     data            Êý¾Ý
+  291          // ·µ»Ø²ÎÊý     void
+  292          // Ê¹ÓÃÊ¾Àý     spi_write_8bit(SPI_1,0x11);
+  293          //-------------------------------------------------------------------------------------------------------
+             -------------
+  294          void spi_write_8bit (spi_index_enum spi_n, const uint8 dat)
+  295          {
+  296   1          spi_dma_write(spi_n, &dat, 1);      
+  297   1      }
+  298          
+  299          //-------------------------------------------------------------------------------------------------------
+             -------------
+  300          // º¯Êý¼ò½é     SPI ½Ó¿ÚÐ´ 8bit Êý×é
+  301          // ²ÎÊýËµÃ÷     spi_n           SPI Ä£¿éºÅ ²ÎÕÕ zf_driver_spi.h ÄÚ spi_index_enum Ã¶¾ÙÌå¶¨Òå
+  302          // ²ÎÊýËµÃ÷     *data           Êý¾Ý´æ·Å»º³åÇø
+  303          // ²ÎÊýËµÃ÷     len             »º³åÇø³¤¶È
+C251 COMPILER V5.60.0,  zf_driver_spi                                                      17/12/25  19:41:41  PAGE 6   
+
+  304          // ·µ»Ø²ÎÊý     void
+  305          // Ê¹ÓÃÊ¾Àý     spi_write_8bit_array(SPI_1,data,64);
+  306          //-------------------------------------------------------------------------------------------------------
+             -------------
+  307          void spi_write_8bit_array (spi_index_enum spi_n, const uint8 *dat, uint32 len)
+  308          {
+  309   1          spi_dma_write(spi_n, dat, len);
+  310   1      }
+  311          
+  312          //-------------------------------------------------------------------------------------------------------
+             -------------
+  313          // º¯Êý¼ò½é     SPI ½Ó¿ÚÐ´ 16bit Êý¾Ý
+  314          // ²ÎÊýËµÃ÷     spi_n           SPI Ä£¿éºÅ ²ÎÕÕ zf_driver_spi.h ÄÚ spi_index_enum Ã¶¾ÙÌå¶¨Òå
+  315          // ²ÎÊýËµÃ÷     data            Êý¾Ý
+  316          // ·µ»Ø²ÎÊý     void
+  317          // Ê¹ÓÃÊ¾Àý     spi_write_16bit(SPI_1,0x1101);
+  318          //-------------------------------------------------------------------------------------------------------
+             -------------
+  319          void spi_write_16bit (spi_index_enum spi_n, const uint16 dat)
+  320          {
+  321   1          spi_dma_write(spi_n, (uint8 *)&dat, 2);
+  322   1      }
+  323          
+  324          //-------------------------------------------------------------------------------------------------------
+             -------------
+  325          // º¯Êý¼ò½é     SPI ½Ó¿ÚÐ´ 16bit Êý×é
+  326          // ²ÎÊýËµÃ÷     spi_n           SPI Ä£¿éºÅ ²ÎÕÕ zf_driver_spi.h ÄÚ spi_index_enum Ã¶¾ÙÌå¶¨Òå
+  327          // ²ÎÊýËµÃ÷     *data           Êý¾Ý´æ·Å»º³åÇø
+  328          // ²ÎÊýËµÃ÷     len             »º³åÇø³¤¶È
+  329          // ·µ»Ø²ÎÊý     void
+  330          // Ê¹ÓÃÊ¾Àý     spi_write_16bit_array(SPI_1,data,64);
+  331          //-------------------------------------------------------------------------------------------------------
+             -------------
+  332          void spi_write_16bit_array (spi_index_enum spi_n, const uint16 *dat, uint32 len)
+  333          {
+  334   1          spi_dma_write(spi_n, (uint8 *)&dat[0], len * 2);
+  335   1      }
+  336          
+  337          //-------------------------------------------------------------------------------------------------------
+             -------------
+  338          // º¯Êý¼ò½é      SPI ½Ó¿ÚÏò´«¸ÐÆ÷µÄ¼Ä´æÆ÷Ð´ 8bit Êý¾Ý
+  339          // ²ÎÊýËµÃ÷     spi_n           SPI Ä£¿éºÅ ²ÎÕÕ zf_driver_spi.h ÄÚ spi_index_enum Ã¶¾ÙÌå¶¨Òå
+  340          // ²ÎÊýËµÃ÷     register_name   ¼Ä´æÆ÷µØÖ·
+  341          // ²ÎÊýËµÃ÷     data            Êý¾Ý
+  342          // ·µ»Ø²ÎÊý     void
+  343          // Ê¹ÓÃÊ¾Àý     spi_write_8bit_register(SPI_1,0x11,0x01);
+  344          //-------------------------------------------------------------------------------------------------------
+             -------------
+  345          void spi_write_8bit_register (spi_index_enum spi_n, const uint8 register_name, const uint8 dat)
+  346          {
+  347   1          spi_dma_write(spi_n, &register_name, 1);
+  348   1          spi_dma_write(spi_n, &dat, 1);
+  349   1      }
+  350          
+  351          //-------------------------------------------------------------------------------------------------------
+             -------------
+  352          // º¯Êý¼ò½é     SPI ½Ó¿ÚÏò´«¸ÐÆ÷µÄ¼Ä´æÆ÷Ð´ 8bit Êý×é
+  353          // ²ÎÊýËµÃ÷     spi_n           SPI Ä£¿éºÅ ²ÎÕÕ zf_driver_spi.h ÄÚ spi_index_enum Ã¶¾ÙÌå¶¨Òå
+  354          // ²ÎÊýËµÃ÷     register_name   ¼Ä´æÆ÷µØÖ·
+  355          // ²ÎÊýËµÃ÷     *data           Êý¾Ý´æ·Å»º³åÇø
+  356          // ²ÎÊýËµÃ÷     len             »º³åÇø³¤¶È
+  357          // ·µ»Ø²ÎÊý     void
+  358          // Ê¹ÓÃÊ¾Àý     spi_write_8bit_registers(SPI_1,0x11,data,32);
+  359          //-------------------------------------------------------------------------------------------------------
+             -------------
+  360          void spi_write_8bit_registers (spi_index_enum spi_n, const uint8 register_name, const uint8 *dat, uint32 
+C251 COMPILER V5.60.0,  zf_driver_spi                                                      17/12/25  19:41:41  PAGE 7   
+
+             -len)
+  361          {
+  362   1          spi_dma_write(spi_n, &register_name, 1);
+  363   1          spi_dma_write(spi_n, dat, len);
+  364   1      }
+  365          
+  366          //-------------------------------------------------------------------------------------------------------
+             -------------
+  367          // º¯Êý¼ò½é     SPI ½Ó¿ÚÏò´«¸ÐÆ÷µÄ¼Ä´æÆ÷Ð´ 16bit Êý¾Ý
+  368          // ²ÎÊýËµÃ÷     spi_n           SPI Ä£¿éºÅ ²ÎÕÕ zf_driver_spi.h ÄÚ spi_index_enum Ã¶¾ÙÌå¶¨Òå
+  369          // ²ÎÊýËµÃ÷     register_name   ¼Ä´æÆ÷µØÖ·
+  370          // ²ÎÊýËµÃ÷     data            Êý¾Ý
+  371          // ·µ»Ø²ÎÊý     void
+  372          // Ê¹ÓÃÊ¾Àý     spi_write_16bit_register(SPI_1,0x1011,0x0101);
+  373          //-------------------------------------------------------------------------------------------------------
+             -------------
+  374          void spi_write_16bit_register (spi_index_enum spi_n, const uint16 register_name, const uint16 dat)
+  375          {
+  376   1          spi_dma_write(spi_n, (uint8 *)&register_name, 2);
+  377   1          spi_dma_write(spi_n, (uint8 *)&dat, 2);
+  378   1      }
+  379          
+  380          //-------------------------------------------------------------------------------------------------------
+             -------------
+  381          // º¯Êý¼ò½é     SPI ½Ó¿ÚÏò´«¸ÐÆ÷µÄ¼Ä´æÆ÷Ð´ 16bit Êý×é
+  382          // ²ÎÊýËµÃ÷     spi_n           SPI Ä£¿éºÅ ²ÎÕÕ zf_driver_spi.h ÄÚ spi_index_enum Ã¶¾ÙÌå¶¨Òå
+  383          // ²ÎÊýËµÃ÷     register_name   ¼Ä´æÆ÷µØÖ·
+  384          // ²ÎÊýËµÃ÷     *data           Êý¾Ý´æ·Å»º³åÇø
+  385          // ²ÎÊýËµÃ÷     len             »º³åÇø³¤¶È
+  386          // ·µ»Ø²ÎÊý     void
+  387          // Ê¹ÓÃÊ¾Àý     spi_write_16bit_registers(SPI_1,0x1011,data,32);
+  388          //-------------------------------------------------------------------------------------------------------
+             -------------
+  389          void spi_write_16bit_registers (spi_index_enum spi_n, const uint16 register_name, const uint16 *dat, uint
+             -32 len)
+  390          {
+  391   1          spi_dma_write(spi_n, (uint8 *)&register_name, 2);
+  392   1          spi_dma_write(spi_n, (uint8 *)&dat[0], len*2);
+  393   1      }
+  394          
+  395          //-------------------------------------------------------------------------------------------------------
+             -------------
+  396          // º¯Êý¼ò½é     SPI ½Ó¿Ú¶Á 8bit Êý¾Ý
+  397          // ²ÎÊýËµÃ÷     spi_n           SPI Ä£¿éºÅ ²ÎÕÕ zf_driver_spi.h ÄÚ spi_index_enum Ã¶¾ÙÌå¶¨Òå
+  398          // ²ÎÊýËµÃ÷     register_name   ¼Ä´æÆ÷µØÖ·
+  399          // ·µ»Ø²ÎÊý     uint8         Êý¾Ý
+  400          // Ê¹ÓÃÊ¾Àý     spi_read_8bit(SPI_1);
+  401          //-------------------------------------------------------------------------------------------------------
+             -------------
+  402          uint8 spi_read_8bit (spi_index_enum spi_n)
+  403          {
+  404   1          uint8 value = 0;
+  405   1          spi_dma_read(spi_n, &value, 1);
+  406   1          return value;
+  407   1      }
+  408          
+  409          //-------------------------------------------------------------------------------------------------------
+             -------------
+  410          // º¯Êý¼ò½é     SPI ½Ó¿Ú¶Á 8bit Êý×é
+  411          // ²ÎÊýËµÃ÷     spi_n           SPI Ä£¿éºÅ ²ÎÕÕ zf_driver_spi.h ÄÚ spi_index_enum Ã¶¾ÙÌå¶¨Òå
+  412          // ²ÎÊýËµÃ÷     *data           Êý¾Ý´æ·Å»º³åÇø
+  413          // ²ÎÊýËµÃ÷     len             ·¢ËÍ»º³åÇø³¤¶È
+  414          // ·µ»Ø²ÎÊý     void
+  415          // Ê¹ÓÃÊ¾Àý     spi_read_8bit_array(SPI_1,data,64);
+  416          //-------------------------------------------------------------------------------------------------------
+             -------------
+C251 COMPILER V5.60.0,  zf_driver_spi                                                      17/12/25  19:41:41  PAGE 8   
+
+  417          void spi_read_8bit_array (spi_index_enum spi_n, uint8 *dat, uint32 len)
+  418          {
+  419   1          spi_dma_read(spi_n, dat, len);
+  420   1      }
+  421          
+  422          //-------------------------------------------------------------------------------------------------------
+             -------------
+  423          // º¯Êý¼ò½é     SPI ½Ó¿Ú¶Á 16bit Êý¾Ý
+  424          // ²ÎÊýËµÃ÷     spi_n           SPI Ä£¿éºÅ ²ÎÕÕ zf_driver_spi.h ÄÚ spi_index_enum Ã¶¾ÙÌå¶¨Òå
+  425          // ²ÎÊýËµÃ÷     register_name   ¼Ä´æÆ÷µØÖ·
+  426          // ·µ»Ø²ÎÊý     uint16        Êý¾Ý
+  427          // Ê¹ÓÃÊ¾Àý     spi_read_16bit(SPI_1);
+  428          //-------------------------------------------------------------------------------------------------------
+             -------------
+  429          uint16 spi_read_16bit (spi_index_enum spi_n)
+  430          {
+  431   1          uint16 dat;
+  432   1          spi_dma_read(spi_n, (uint8 *)&dat, 2);
+  433   1          return dat;
+  434   1      }
+  435          
+  436          //-------------------------------------------------------------------------------------------------------
+             -------------
+  437          // º¯Êý¼ò½é     SPI ½Ó¿Ú¶Á 16bit Êý×é
+  438          // ²ÎÊýËµÃ÷     spi_n           SPI Ä£¿éºÅ ²ÎÕÕ zf_driver_spi.h ÄÚ spi_index_enum Ã¶¾ÙÌå¶¨Òå
+  439          // ²ÎÊýËµÃ÷     *data           Êý¾Ý´æ·Å»º³åÇø
+  440          // ²ÎÊýËµÃ÷     len             ·¢ËÍ»º³åÇø³¤¶È
+  441          // ·µ»Ø²ÎÊý     void
+  442          // Ê¹ÓÃÊ¾Àý     spi_read_16bit_array(SPI_1,data,64);
+  443          //-------------------------------------------------------------------------------------------------------
+             -------------
+  444          void spi_read_16bit_array (spi_index_enum spi_n, uint16 *dat, uint32 len)
+  445          {
+  446   1          spi_dma_read(spi_n, (uint8 * )&dat[0], len*2);
+  447   1      }
+  448          
+  449          //-------------------------------------------------------------------------------------------------------
+             -------------
+  450          // º¯Êý¼ò½é     SPI ½Ó¿Ú´Ó´«¸ÐÆ÷µÄ¼Ä´æÆ÷¶Á 8bit Êý¾Ý
+  451          // ²ÎÊýËµÃ÷     spi_n           SPI Ä£¿éºÅ ²ÎÕÕ zf_driver_spi.h ÄÚ spi_index_enum Ã¶¾ÙÌå¶¨Òå
+  452          // ²ÎÊýËµÃ÷     register_name   ¼Ä´æÆ÷µØÖ·
+  453          // ·µ»Ø²ÎÊý     uint8         Êý¾Ý
+  454          // Ê¹ÓÃÊ¾Àý     spi_read_8bit_register(SPI_1,0x11);
+  455          //-------------------------------------------------------------------------------------------------------
+             -------------
+  456          uint8 spi_read_8bit_register (spi_index_enum spi_n, const uint8 register_name)
+  457          {
+  458   1          uint8 reg = 0;
+  459   1          spi_dma_write(spi_n, &register_name, 1);
+  460   1          spi_dma_read(spi_n, &reg, 1);
+  461   1          return reg;
+  462   1      }
+  463          
+  464          //-------------------------------------------------------------------------------------------------------
+             -------------
+  465          // º¯Êý¼ò½é     SPI ½Ó¿Ú´Ó´«¸ÐÆ÷µÄ¼Ä´æÆ÷¶Á 8bit Êý×é
+  466          // ²ÎÊýËµÃ÷     spi_n           SPI Ä£¿éºÅ ²ÎÕÕ zf_driver_spi.h ÄÚ spi_index_enum Ã¶¾ÙÌå¶¨Òå
+  467          // ²ÎÊýËµÃ÷     register_name   ¼Ä´æÆ÷µØÖ·
+  468          // ²ÎÊýËµÃ÷     *data           Êý¾Ý´æ·Å»º³åÇø
+  469          // ²ÎÊýËµÃ÷     len             ·¢ËÍ»º³åÇø³¤¶È
+  470          // ·µ»Ø²ÎÊý     void
+  471          // Ê¹ÓÃÊ¾Àý     spi_read_8bit_registers(SPI_1,0x11,data,32);
+  472          //-------------------------------------------------------------------------------------------------------
+             -------------
+  473          void spi_read_8bit_registers (spi_index_enum spi_n, const uint8 register_name, uint8 *dat, uint32 len)
+  474          {
+C251 COMPILER V5.60.0,  zf_driver_spi                                                      17/12/25  19:41:41  PAGE 9   
+
+  475   1          spi_dma_write(spi_n, &register_name, 1);
+  476   1          spi_dma_read(spi_n, dat, len);
+  477   1      }
+  478          
+  479          //-------------------------------------------------------------------------------------------------------
+             -------------
+  480          // º¯Êý¼ò½é     SPI ½Ó¿Ú´Ó´«¸ÐÆ÷µÄ¼Ä´æÆ÷¶Á 16bit Êý¾Ý
+  481          // ²ÎÊýËµÃ÷     spi_n           SPI Ä£¿éºÅ ²ÎÕÕ zf_driver_spi.h ÄÚ spi_index_enum Ã¶¾ÙÌå¶¨Òå
+  482          // ²ÎÊýËµÃ÷     register_name   ¼Ä´æÆ÷µØÖ·
+  483          // ·µ»Ø²ÎÊý     uint16        Êý¾Ý
+  484          // Ê¹ÓÃÊ¾Àý     spi_read_16bit_register(SPI_1,0x1011);
+  485          //-------------------------------------------------------------------------------------------------------
+             -------------
+  486          uint16 spi_read_16bit_register (spi_index_enum spi_n, const uint16 register_name)
+  487          {
+  488   1          uint16 dat;
+  489   1          spi_dma_write(spi_n, (uint8 *)&register_name, 2);
+  490   1          spi_dma_read(spi_n, (uint8 *)&dat, 2);
+  491   1          return dat;
+  492   1      }
+  493          
+  494          //-------------------------------------------------------------------------------------------------------
+             -------------
+  495          // º¯Êý¼ò½é     SPI ½Ó¿Ú´Ó´«¸ÐÆ÷µÄ¼Ä´æÆ÷¶Á 16bit Êý×é
+  496          // ²ÎÊýËµÃ÷     spi_n           SPI Ä£¿éºÅ ²ÎÕÕ zf_driver_spi.h ÄÚ spi_index_enum Ã¶¾ÙÌå¶¨Òå
+  497          // ²ÎÊýËµÃ÷     register_name   ¼Ä´æÆ÷µØÖ·
+  498          // ²ÎÊýËµÃ÷     *dat           Êý¾Ý´æ·Å»º³åÇø
+  499          // ²ÎÊýËµÃ÷     len             ·¢ËÍ»º³åÇø³¤¶È
+  500          // ·µ»Ø²ÎÊý     void
+  501          // Ê¹ÓÃÊ¾Àý     spi_read_16bit_registers(SPI_1,0x1101,dat,32);
+  502          //-------------------------------------------------------------------------------------------------------
+             -------------
+  503          void spi_read_16bit_registers (spi_index_enum spi_n, const uint16 register_name, uint16 *dat, uint32 len)
+  504          {
+  505   1          spi_dma_write(spi_n, (uint8 *)&register_name, 2);
+  506   1          spi_dma_read(spi_n, (uint8 *)&dat[0], len);
+  507   1      }
+  508          
+  509          //-------------------------------------------------------------------------------------------------------
+             -------------
+  510          // º¯Êý¼ò½é     SPI 8bit Êý¾Ý´«Êä ·¢ËÍÓë½ÓÊÕÊý¾ÝÊÇÍ¬Ê±½øÐÐµÄ
+  511          // ²ÎÊýËµÃ÷     spi_n           SPI Ä£¿éºÅ ²ÎÕÕ zf_driver_spi.h ÄÚ spi_index_enum Ã¶¾ÙÌå¶¨Òå
+  512          // ²ÎÊýËµÃ÷     write_buffer    ·¢ËÍµÄÊý¾Ý»º³åÇøµØÖ·
+  513          // ²ÎÊýËµÃ÷     read_buffer     ·¢ËÍÊý¾ÝÊ±½ÓÊÕµ½µÄÊý¾ÝµÄ´æ´¢µØÖ·(²»ÐèÒª½ÓÊÕÔò´« NULL)
+  514          // ²ÎÊýËµÃ÷     len             »º³åÇø³¤¶È
+  515          // ·µ»Ø²ÎÊý     void
+  516          // Ê¹ÓÃÊ¾Àý     spi_transfer_8bit(SPI_1,buf,buf,1);
+  517          //-------------------------------------------------------------------------------------------------------
+             -------------
+  518          void spi_transfer_8bit (spi_index_enum spi_n, const uint8 *write_buffer, uint8 *read_buffer, uint32 len)
+  519          {
+  520   1          spi_dma_transfer(spi_n, write_buffer, read_buffer, len);
+  521   1      }
+  522          
+  523          //-------------------------------------------------------------------------------------------------------
+             -------------
+  524          // º¯Êý¼ò½é     SPI 16bit Êý¾Ý´«Êä ·¢ËÍÓë½ÓÊÕÊý¾ÝÊÇÍ¬Ê±½øÐÐµÄ
+  525          // ²ÎÊýËµÃ÷     spi_n           SPI Ä£¿éºÅ ²ÎÕÕ zf_driver_spi.h ÄÚ spi_index_enum Ã¶¾ÙÌå¶¨Òå
+  526          // ²ÎÊýËµÃ÷     write_buffer    ·¢ËÍµÄÊý¾Ý»º³åÇøµØÖ·
+  527          // ²ÎÊýËµÃ÷     read_buffer     ·¢ËÍÊý¾ÝÊ±½ÓÊÕµ½µÄÊý¾ÝµÄ´æ´¢µØÖ·(²»ÐèÒª½ÓÊÕÔò´« NULL)
+  528          // ²ÎÊýËµÃ÷     len             »º³åÇø³¤¶È
+  529          // ·µ»Ø²ÎÊý     void
+  530          // Ê¹ÓÃÊ¾Àý     spi_transfer_16bit(SPI_1,buf,buf,1);
+  531          //-------------------------------------------------------------------------------------------------------
+             -------------
+  532          void spi_transfer_16bit (spi_index_enum spi_n, const uint16 *write_buffer, uint16 *read_buffer, uint32 le
+C251 COMPILER V5.60.0,  zf_driver_spi                                                      17/12/25  19:41:41  PAGE 10  
+
+             -n)
+  533          {
+  534   1          spi_dma_transfer(spi_n, (uint8 *)&write_buffer[0], (uint8 *)&read_buffer[0], len * 2);
+  535   1      }
+  536          
+  537          //-------------------------------------------------------------------------------------------------------
+             -------------
+  538          // º¯Êý¼ò½é     SPI ½Ó¿Ú³õÊ¼»¯
+  539          // ²ÎÊýËµÃ÷     spi_n           SPI Ä£¿éºÅ ²ÎÕÕ zf_driver_spi.h ÄÚ spi_index_enum Ã¶¾ÙÌå¶¨Òå
+  540          // ²ÎÊýËµÃ÷     mode            SPI Ä£Ê½ ²ÎÕÕ zf_driver_spi.h ÄÚ spi_mode_enum Ã¶¾ÙÌå¶¨Òå
+  541          // ²ÎÊýËµÃ÷     baud            ÉèÖÃ SPI µÄ²¨ÌØÂÊ ²»³¬¹ýÏµÍ³Ê±ÖÓµÄÒ»°ë ²¿·ÖËÙÂÊ»á±»ÊÊÅä³ÉÏà½üµÄËÙÂÊ
+  542          // ²ÎÊýËµÃ÷     sck_pin         Ñ¡Ôñ SCK Òý½Å ²ÎÕÕ zf_driver_spi.h ÄÚ spi_pin_enum Ã¶¾ÙÌå¶¨Òå
+  543          // ²ÎÊýËµÃ÷     mosi_pin        Ñ¡Ôñ MOSI Òý½Å ²ÎÕÕ zf_driver_spi.h ÄÚ spi_pin_enum Ã¶¾ÙÌå¶¨Òå
+  544          // ²ÎÊýËµÃ÷     miso_pin        Ñ¡Ôñ MISO Òý½Å ²ÎÕÕ zf_driver_spi.h ÄÚ spi_pin_enum Ã¶¾ÙÌå¶¨Òå
+  545          // ²ÎÊýËµÃ÷     cs_pin          Ñ¡Ôñ CS Òý½Å ²ÎÕÕ zf_driver_gpio.h ÄÚ gpio_pin_enum Ã¶¾ÙÌå¶¨Òå
+  546          // ·µ»Ø²ÎÊý     void
+  547          // Ê¹ÓÃÊ¾Àý     spi_init(SPI_1, 0, 1*1000*1000, SPI1_SCK_A5, SPI1_MOSI_A7, SPI1_MISO_A6, A4);  //Ó²¼þSPI³
+             -õÊ¼»¯  Ä£Ê½0 ²¨ÌØÂÊÎª1Mhz
+  548          //-------------------------------------------------------------------------------------------------------
+             -------------
+  549          void spi_init(spi_index_enum spi_n, spi_mode_enum mode, uint32 baud, spi_pin_enum sck_pin, spi_pin_enum m
+             -osi_pin, spi_pin_enum miso_pin, gpio_pin_enum cs_pin)
+  550          {
+  551   1          // Ê¹ÓÃSPI_DMA CLKÆµÂÊ¾Í±ØÐëÒªÁ½·ÖÆµ£¬ËùÒÔÕâÀïÌîÐ´Ê±ÖÓ
+  552   1          uint32 spi_psc = 0;
+  553   1          
+  554   1          if((sck_pin & 0xFF00) != (mosi_pin & 0xFF00))
+  555   1          {
+  556   2              zf_assert(0);
+  557   2              // SPIÖ»ÄÜÊ¹ÓÃÍ¬Ò»×éÒý½Å£¬²»ÔÊÐí»ìÓÃÒý½Å
+  558   2          }
+  559   1          
+  560   1          gpio_init(sck_pin  & 0xFF, GPO, 1, GPO_PUSH_PULL);
+  561   1          gpio_init(mosi_pin & 0xFF, GPO, 1, GPO_PUSH_PULL);
+  562   1          
+  563   1          if(miso_pin != SPI_NULL_PIN)
+  564   1          {
+  565   2              gpio_init(miso_pin & 0xFF, GPI, 1, GPI_PULL_UP);
+  566   2          }
+  567   1          
+  568   1          if(cs_pin != SPI_NULL_PIN)
+  569   1          {
+  570   2              gpio_init(cs_pin & 0xFF, GPO, 0, GPO_PUSH_PULL);
+  571   2          }
+  572   1      
+  573   1              // ²¨ÌØÂÊ´óÓÚµÈÓÚ10M¾ÍÐèÒªÉèÖÃGPIOµçÆ½×ª»»ËÙ¶È
+  574   1              if(baud >= (10*1000*1000U))
+  575   1              {
+  576   2                      gpio_set_level_speed(sck_pin  & 0xFF, GPIO_SPEED_FAST);
+  577   2                      gpio_set_level_speed(mosi_pin  & 0xFF, GPIO_SPEED_FAST);
+  578   2                      if(miso_pin != SPI_NULL_PIN)
+  579   2                      {
+  580   3                              gpio_set_level_speed(miso_pin & 0xFF, GPIO_SPEED_FAST);
+  581   3                      }
+  582   2                      if(cs_pin != SPI_NULL_PIN)
+  583   2                      {
+  584   3                              gpio_set_level_speed(cs_pin & 0xFF, GPIO_SPEED_FAST);
+  585   3                      }
+  586   2              }
+  587   1          
+  588   1          switch(spi_n)
+  589   1          {
+  590   2              case SPI_1:
+  591   2              {
+  592   3                  P_SW1 &= ~(0x03 << 2); // Çå³ýSPI_1Òý½ÅÑ¡ÔñÎ»
+  593   3                  switch((sck_pin >> 8) & 0x03) 
+C251 COMPILER V5.60.0,  zf_driver_spi                                                      17/12/25  19:41:41  PAGE 11  
+
+  594   3                  {
+  595   4                      case 0: P_SW1 |= 0x00 << 2; break;
+  596   4                      case 1: P_SW1 |= 0x01 << 2; break;
+  597   4                      case 2: P_SW1 |= 0x02 << 2; break;
+  598   4                      case 3: P_SW1 |= 0x03 << 2; break;
+  599   4                  }
+  600   3      
+  601   3                  SPCTL = 0; // ³õÊ¼»¯SPI_1¿ØÖÆ¼Ä´æÆ÷
+  602   3                  SPCTL |= (1 << 7) | (1 << 4); // ºöÂÔSSÒý½Å + Ö÷»úÄ£Ê½
+  603   3                  
+  604   3                  SPCTL |= 0x03; // Ê±ÖÓ/2
+  605   3      
+  606   3                  // ÅäÖÃSPI_1¼«ÐÔÏàÎ»
+  607   3                  switch(mode) 
+  608   3                  {
+  609   4                      case SPI_MODE1: SPCTL |= 0x01 << 2; break;
+  610   4                      case SPI_MODE2: SPCTL |= 0x02 << 2; break;
+  611   4                      case SPI_MODE3: SPCTL |= 0x03 << 2; break;
+  612   4                      default: break; // MODE0Ä¬ÈÏ
+  613   4                  }
+  614   3                  SPCTL |= 1 << 6; // Ê¹ÄÜSPI_1
+  615   3                  break;
+  616   3              }
+  617   2              
+  618   2              case SPI_2:
+  619   2              {
+  620   3                  P_SWX4 &= ~(0x03 << 0); // Çå³ýSPI_2Òý½ÅÑ¡ÔñÎ»
+  621   3                  switch((sck_pin >> 8) & 0x03) 
+  622   3                  {
+  623   4                      case 0: P_SWX4 |= 0x00 << 0; break;
+  624   4                      case 1: P_SWX4 |= 0x01 << 0; break;
+  625   4                      case 2: P_SWX4 |= 0x02 << 0; break;
+  626   4                      case 3: P_SWX4 |= 0x03 << 0; break;
+  627   4                  }
+  628   3      
+  629   3                  SPI2CTL = 0; // ³õÊ¼»¯SPI_2¿ØÖÆ¼Ä´æÆ÷
+  630   3                  SPI2CTL |= (1 << 7) | (1 << 4); // ºöÂÔSSÒý½Å + Ö÷»úÄ£Ê½
+  631   3                  
+  632   3                  spi_psc = system_clock / baud;
+  633   3                  SPI2CTL |= 0x03; // Ê±ÖÓ/2
+  634   3      
+  635   3                  // ÅäÖÃSPI_2¼«ÐÔÏàÎ»
+  636   3                  switch(mode) 
+  637   3                  {
+  638   4                      case SPI_MODE1: SPI2CTL |= 0x01 << 2; break;
+  639   4                      case SPI_MODE2: SPI2CTL |= 0x02 << 2; break;
+  640   4                      case SPI_MODE3: SPI2CTL |= 0x03 << 2; break;
+  641   4                      default: break; // MODE0Ä¬ÈÏ
+  642   4                  }
+  643   3                  SPI2CTL |= 1 << 6; // Ê¹ÄÜSPI_2
+  644   3                  break;
+  645   3              }
+  646   2      
+  647   2              case SPI_3:
+  648   2              {
+  649   3                  P_SWX4 &= ~(0x03 << 0); // Çå³ýSPI_3Òý½ÅÑ¡ÔñÎ»
+  650   3                  switch((sck_pin >> 8) & 0x03) 
+  651   3                  {
+  652   4                      case 0: P_SWX4 |= 0x00 << 2; break;
+  653   4                      case 1: P_SWX4 |= 0x01 << 2; break;
+  654   4                      case 2: P_SWX4 |= 0x02 << 2; break;
+  655   4                      case 3: P_SWX4 |= 0x03 << 2; break;
+  656   4                  }
+  657   3      
+  658   3                  SPI3CTL = 0; // ³õÊ¼»¯SPI_3¿ØÖÆ¼Ä´æÆ÷
+  659   3                  SPI3CTL |= (1 << 7) | (1 << 4); // ºöÂÔSSÒý½Å + Ö÷»úÄ£Ê½
+C251 COMPILER V5.60.0,  zf_driver_spi                                                      17/12/25  19:41:41  PAGE 12  
+
+  660   3                  
+  661   3                  
+  662   3                  SPI3CTL |= 0x03; // Ê±ÖÓ/2
+  663   3      
+  664   3                  // ÅäÖÃSPI_3¼«ÐÔÏàÎ»
+  665   3                  switch(mode) 
+  666   3                  {
+  667   4                      case SPI_MODE1: SPI3CTL |= 0x01 << 2; break;
+  668   4                      case SPI_MODE2: SPI3CTL |= 0x02 << 2; break;
+  669   4                      case SPI_MODE3: SPI3CTL |= 0x03 << 2; break;
+  670   4                      default: break; // MODE0Ä¬ÈÏ
+  671   4                  }
+  672   3                  SPI3CTL |= 1 << 6; // Ê¹ÄÜSPI_3
+  673   3                  break;
+  674   3              }
+  675   2      
+  676   2              default:
+  677   2                  // ÎÞÐ§SPI±àºÅ£¨¿ÉÑ¡£ºzf_assert(0);£©
+  678   2                  break;
+  679   2          }
+  680   1      
+  681   1          HSSPIX_CFG(spi_n) = 0;
+  682   1          // HSSPI2_CFG2 = 1<<5 | 1<<4 | 1<< 7; // Ê¹ÄÜSPI¸ßËÙÄ£Ê½£¬ Ê¹ÄÜFIFO
+  683   1      
+  684   1          HSSPIX_CFG2(spi_n) = 0x10; // Ê¹ÄÜSPI¸ßËÙÄ£Ê½£¬ Ê¹ÄÜFIFO
+  685   1      
+  686   1          spi_psc = system_clock / baud + ((system_clock % baud) == 0? 0:1);
+  687   1          if(spi_psc > 255) spi_psc = 255;
+  688   1          SPIX_CLKDIV(spi_n) = spi_psc;
+  689   1          
+  690   1          DMA_SPIX_STA(spi_n)  = 0x00;
+  691   1              DMA_SPIX_CFG(spi_n)  = 0x00;            // bit7->SPI_DMAÖÐ¶Ï bit6->·¢ËÍÊý¾Ý¿ØÖÆÎ» bit5->½ÓÊÜÊý¾Ý¿ØÖÆÎ» 
+  692   1                                              // bit[3:2] ÖÐ¶ÏÓÅÏÈ¼¶
+  693   1                                              // bit[1:0] DMA×ÜÏßÓÅÏÈ¼¶
+  694   1      
+  695   1          DMA_SPIX_ITVH(spi_n) = 0;
+  696   1          DMA_SPIX_ITVL(spi_n) = 0;
+  697   1      
+  698   1              DMA_SPIX_CR(spi_n)   = 0xc1;            //bit7 1:Ê¹ÄÜ SPI_DMA, bit6 1:¿ªÊ¼ SPI_DMA Ö÷»úÄ£Ê½,  bit5 1:¿ªÊ¼ SPI_DMA 
+             -´Ó»úÄ£Ê½, bit0 1:Çå³ý SPI_DMA FIFO
+  699   1      }
+
+
+Module Information          Static   Overlayable
+------------------------------------------------
+  code size            =      5079     ------
+  ecode size           =    ------     ------
+  data size            =    ------     ------
+  idata size           =    ------     ------
+  pdata size           =    ------     ------
+  xdata size           =       336     ------
+  xdata-const size     =    ------     ------
+  edata size           =    ------     ------
+  bit size             =    ------     ------
+  ebit size            =    ------     ------
+  bitaddressable size  =    ------     ------
+  ebitaddressable size =    ------     ------
+  far data size        =    ------     ------
+  huge data size       =    ------     ------
+  const size           =    ------     ------
+  hconst size          =       338     ------
+End of Module Information.
+
+
+C251 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
